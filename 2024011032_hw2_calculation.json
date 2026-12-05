@@ -1,0 +1,1239 @@
+{
+  "format": "AI2026_HW2_calculation",
+  "identity": {
+    "mode": "student",
+    "student_id": "2024011032",
+    "version": "2026-fall-hw2-v3"
+  },
+  "question_id": "0a9f9b27b946a480",
+  "question": {
+    "identity": {
+      "mode": "student",
+      "student_id": "2024011032",
+      "version": "2026-fall-hw2-v3"
+    },
+    "question_id": "0a9f9b27b946a480",
+    "sections": [
+      {
+        "id": "slA",
+        "title": "1A 评估与模型选择",
+        "points": 5,
+        "source": "",
+        "text": "下表给出两个模型的三折验证错误率，越小越好；用算术平均选择模型。另考虑含 N 个样本的数据集上的 K 折验证（每折从头训练一次）。",
+        "table": {
+          "headers": [
+            "候选模型",
+            "三折验证错误率",
+            "说明"
+          ],
+          "rows": [
+            [
+              "模型 M 三折错误率",
+              "0.13, 0.14, 0.15",
+              ""
+            ],
+            [
+              "模型 N 三折错误率",
+              "0.21, 0.2, 0.23",
+              ""
+            ]
+          ]
+        },
+        "visual": null,
+        "fields": [
+          {
+            "id": "slA.cv_cost",
+            "label": "固定一个模型和一组超参数，K 折验证需要训练几次？",
+            "points": 1,
+            "hint": "每一折轮流作为验证集，其余折用于训练；统计需要独立训练的次数。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "N",
+                "label": "总是 N 次，与 K 无关"
+              },
+              {
+                "value": "K",
+                "label": "K 次"
+              },
+              {
+                "value": "one",
+                "label": "1 次"
+              }
+            ],
+            "label_html": "固定一个模型和一组超参数，K 折验证需要训练几次？"
+          },
+          {
+            "id": "slA.loocv",
+            "label": "关于留一法 LOOCV，哪项正确？",
+            "points": 1,
+            "hint": "留一法取 K=N；每次留一个样本验证，其余用于训练。它并不保证模型选择最稳定。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "stable",
+                "label": "每次只训练一个样本，因此最快且保证最稳定"
+              },
+              {
+                "value": "cost",
+                "label": "每次用 N−1 个样本训练，共训练 N 次；大数据时成本较高"
+              },
+              {
+                "value": "test",
+                "label": "直接在测试集上做留一验证，可避免训练"
+              }
+            ],
+            "label_html": "关于留一法 LOOCV，哪项正确？"
+          },
+          {
+            "id": "slA.cvM",
+            "label": "模型 M 平均验证错误率",
+            "points": 0.5,
+            "hint": "对三个验证错误率取算术平均。",
+            "kind": "number",
+            "label_html": "模型 M 平均验证错误率"
+          },
+          {
+            "id": "slA.cvN",
+            "label": "模型 N 平均验证错误率",
+            "points": 0.5,
+            "hint": "对三个验证错误率取算术平均。",
+            "kind": "number",
+            "label_html": "模型 N 平均验证错误率"
+          },
+          {
+            "id": "slA.model",
+            "label": "应选择哪个模型？",
+            "points": 1,
+            "hint": "比较两模型的三折平均验证错误率，选择较小者。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "M",
+                "label": "模型 M"
+              },
+              {
+                "value": "N",
+                "label": "模型 N"
+              }
+            ],
+            "label_html": "应选择哪个模型？"
+          },
+          {
+            "id": "slA.reason",
+            "label": "测试集的正确用途",
+            "points": 1,
+            "hint": "测试集用于模型和超参数确定后的最终评估，不参与训练或调参。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "final",
+                "label": "固定模型与超参数后，作最终评估"
+              },
+              {
+                "value": "tune",
+                "label": "反复比较测试误差以调学习率"
+              },
+              {
+                "value": "fit",
+                "label": "并入训练集以获得更低测试误差"
+              }
+            ],
+            "label_html": "测试集的正确用途"
+          }
+        ],
+        "statement_html": "<p>下表给出两个模型的三折验证错误率，越小越好；用算术平均选择模型。另考虑含 N 个样本的数据集上的 K 折验证（每折从头训练一次）。</p>"
+      },
+      {
+        "id": "slB",
+        "title": "1B 线性回归与一次梯度更新",
+        "points": 10,
+        "source": "",
+        "text": "ŷ=b+w·x，初值 (b,w)=(0.5,1.5)，η=0.1。L=(1/(2m))Σ(ŷ−y)²，m=2。正则版 J=L+(λ/2)w²，λ=0.5；不正则化 b。无正则和有正则两次更新都从上述同一初值出发，不连续更新。",
+        "table": {
+          "headers": [
+            "样本",
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              2,
+              3,
+              6
+            ]
+          ]
+        },
+        "visual": {
+          "kind": "regression",
+          "x": [
+            1,
+            3
+          ],
+          "y": [
+            2,
+            6
+          ],
+          "initial": [
+            0.5,
+            1.5
+          ]
+        },
+        "fields": [
+          {
+            "id": "slB.pred0",
+            "label": "样本 1 的预测 ŷ",
+            "points": 0.5,
+            "hint": "代入当前的 b 和 w。",
+            "kind": "number",
+            "label_html": "样本 1 的预测 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover></mrow></math>"
+          },
+          {
+            "id": "slB.pred1",
+            "label": "样本 2 的预测 ŷ",
+            "points": 0.5,
+            "hint": "代入当前的 b 和 w。",
+            "kind": "number",
+            "label_html": "样本 2 的预测 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover></mrow></math>"
+          },
+          {
+            "id": "slB.loss",
+            "label": "平方损失 L",
+            "points": 1,
+            "hint": "按题设计算 L = Σ(ŷ−y)²/(2m)，本题 m=2。",
+            "kind": "number",
+            "label_html": "平方损失 L"
+          },
+          {
+            "id": "slB.gb",
+            "label": "∂L/∂b",
+            "points": 1,
+            "hint": "∂L/∂b = Σ(ŷᵢ−yᵢ)/m，即各样本残差的平均值。",
+            "kind": "number",
+            "label_html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><mi>b</mi></mrow></mfrac></mrow></math>"
+          },
+          {
+            "id": "slB.gw",
+            "label": "∂L/∂w",
+            "points": 1,
+            "hint": "∂L/∂w = Σ[(ŷᵢ−yᵢ)xᵢ]/m，即残差乘对应输入后求平均。",
+            "kind": "number",
+            "label_html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><mi>w</mi></mrow></mfrac></mrow></math>"
+          },
+          {
+            "id": "slB.bnew",
+            "label": "无正则 b′",
+            "points": 1,
+            "hint": "从题设初值计算 b′=b−η∂L/∂b，梯度下降使用减号。",
+            "kind": "number",
+            "label_html": "无正则 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>b</mi><mo>′</mo></msup></mrow></math>"
+          },
+          {
+            "id": "slB.wnew",
+            "label": "无正则 w′",
+            "points": 1,
+            "hint": "从题设初值计算 w′=w−η∂L/∂w，梯度下降使用减号。",
+            "kind": "number",
+            "label_html": "无正则 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>w</mi><mo>′</mo></msup></mrow></math>"
+          },
+          {
+            "id": "slB.rgw",
+            "label": "∂J/∂w",
+            "points": 1,
+            "hint": "在题设初值处计算 ∂J/∂w=∂L/∂w+λw，即对 w 的梯度增加 λw。",
+            "kind": "number",
+            "label_html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mo>∂</mo><mi>J</mi></mrow><mrow><mo>∂</mo><mi>w</mi></mrow></mfrac></mrow></math>"
+          },
+          {
+            "id": "slB.rwnew",
+            "label": "有正则 w′",
+            "points": 1,
+            "hint": "从题设初值计算 w′=w−η(∂L/∂w+λw)，式中的 w 取初值。",
+            "kind": "number",
+            "label_html": "有正则 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>w</mi><mo>′</mo></msup></mrow></math>"
+          },
+          {
+            "id": "slB.l1_geometry",
+            "label": "二维权重空间中，L1 约束更容易产生稀疏解的几何原因是？",
+            "points": 1,
+            "hint": "比较 L1 约束边界的轴上尖角和 L2 约束的光滑边界；稀疏指部分权重恰为 0。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "same",
+                "label": "L1 与 L2 约束形状相同，只是名称不同"
+              },
+              {
+                "value": "smooth",
+                "label": "L1 球比 L2 球光滑，因此所有权重一定为 0"
+              },
+              {
+                "value": "corners",
+                "label": "L1 约束有位于坐标轴的尖角，更容易使最优解的部分权重为 0"
+              }
+            ],
+            "label_html": "二维权重空间中，L1 约束更容易产生稀疏解的几何原因是？"
+          },
+          {
+            "id": "slB.regularizer",
+            "label": "许多特征可能无关，希望得到稀疏权重，优先考虑？",
+            "points": 1,
+            "hint": "L1 常用于稀疏化；L2 通常使权重整体收缩，不保证精确置零。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "l2",
+                "label": "L2：保证自动删去所有无关特征"
+              },
+              {
+                "value": "l1",
+                "label": "L1：鼓励部分权重为 0，但不保证恢复所有真实相关特征"
+              },
+              {
+                "value": "none",
+                "label": "不正则化：一定能得到最稀疏的模型"
+              }
+            ],
+            "label_html": "许多特征可能无关，希望得到稀疏权重，优先考虑？"
+          }
+        ],
+        "display_data": {
+          "bias": 0.5,
+          "w": 1.5,
+          "eta": 0.1,
+          "lam": 0.5
+        },
+        "statement_html": "<div class=\"math-block\"><span class=\"math-caption\">线性模型</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mrow><mi>b</mi><mo>+</mo><mi>w</mi><mi>x</mi></mrow></mrow></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">初值与学习率</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mo>(</mo><mi>b</mi><mo>,</mo><mi>w</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mn>0.5</mn><mo>,</mo><mn>1.5</mn><mo>)</mo></mrow></mrow><mo>,</mo><mrow><mi>η</mi><mo>=</mo><mn>0.1</mn></mrow><mo>,</mo><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">平方损失</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>L</mi><mo>=</mo><mrow><mfrac><mn>1</mn><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msup><mrow><mo>(</mo><mrow><msub><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mrow></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">L2 正则化</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>J</mi><mo>=</mo><mrow><mi>L</mi><mo>+</mo><mfrac><mi>λ</mi><mn>2</mn></mfrac><msup><mi>w</mi><mn>2</mn></msup></mrow></mrow><mo>,</mo><mrow><mi>λ</mi><mo>=</mo><mn>0.5</mn></mrow></mrow></math></div><p>不正则化偏置 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi></mrow></math>，因此两种更新的偏置相同。后两项考察多维权重的一般 L1/L2 性质，不要求额外计算。无正则与有正则两次更新均从上述同一初值出发，分别计算，不连续更新。</p>"
+      },
+      {
+        "id": "slC",
+        "title": "1C 基函数与泛化",
+        "points": 5,
+        "source": "",
+        "text": "给定 φ(x)=(1,x,x²)，x=2，系数 θ=[1, 1, 0.5]，预测为 θᵀφ(x)。下表三个候选模型在同一训练/验证划分上评估；按验证误差选模型。",
+        "table": {
+          "headers": [
+            "候选模型",
+            "训练误差",
+            "验证误差"
+          ],
+          "rows": [
+            [
+              "A（1阶）",
+              0.2,
+              0.18
+            ],
+            [
+              "B（3阶）",
+              0.08,
+              0.12
+            ],
+            [
+              "C（5阶）",
+              0.01,
+              0.3
+            ]
+          ]
+        },
+        "visual": null,
+        "fields": [
+          {
+            "id": "slC.phi2",
+            "label": "φ 的第三个分量",
+            "points": 1,
+            "hint": "基函数第三项为 x²。",
+            "kind": "number",
+            "label_html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>φ</mi></mrow></math> 的第三个分量"
+          },
+          {
+            "id": "slC.prediction",
+            "label": "给定 θ 的预测",
+            "points": 1,
+            "hint": "对三个特征分别乘对应系数后求和。",
+            "kind": "number",
+            "label_html": "给定 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>θ</mi></mrow></math> 的预测"
+          },
+          {
+            "id": "slC.select",
+            "label": "选择哪个候选模型？",
+            "points": 1,
+            "hint": "只按验证误差比较。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "C",
+                "label": "模型 C"
+              },
+              {
+                "value": "B",
+                "label": "模型 B"
+              },
+              {
+                "value": "A",
+                "label": "模型 A"
+              }
+            ],
+            "label_html": "选择哪个候选模型？"
+          },
+          {
+            "id": "slC.overfit",
+            "label": "训练误差最低、验证误差却最高的模型",
+            "points": 1,
+            "hint": "分别找出训练误差最小和验证误差最大的模型，再核对是否为同一模型。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "A",
+                "label": "模型 A"
+              },
+              {
+                "value": "B",
+                "label": "模型 B"
+              },
+              {
+                "value": "C",
+                "label": "模型 C"
+              }
+            ],
+            "label_html": "训练误差最低、验证误差却最高的模型"
+          },
+          {
+            "id": "slC.evidence",
+            "label": "表格支持哪种解释？",
+            "points": 1,
+            "hint": "训练误差不是未见数据误差的保证。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "test",
+                "label": "应查看测试集并反复调整模型阶数"
+              },
+              {
+                "value": "train",
+                "label": "只要训练误差下降，验证误差一定下降"
+              },
+              {
+                "value": "gap",
+                "label": "复杂模型可拟合训练集，但未必泛化更好"
+              }
+            ],
+            "label_html": "表格支持哪种解释？"
+          }
+        ],
+        "display_data": {
+          "x": 2,
+          "coeff": [
+            1,
+            1,
+            0.5
+          ]
+        },
+        "statement_html": "<div class=\"math-block\"><span class=\"math-caption\">基函数与输入</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mi mathvariant=\"normal\">φ</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mo>=</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mn>2</mn></msup><mo>)</mo></mrow><mi>T</mi></msup></mrow><mo>,</mo><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">系数与预测</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>θ</mi><mo>=</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0.5</mn><mo>)</mo></mrow><mi>T</mi></msup></mrow><mo>,</mo><mrow><mover accent=\"true\"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mrow><msup><mi>θ</mi><mi>T</mi></msup><mrow><mi mathvariant=\"normal\">φ</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></mrow></mrow></mrow></math></div><p>下表三个候选模型在同一训练 / 验证划分上评估；按验证误差选模型。</p>"
+      },
+      {
+        "id": "slD",
+        "title": "1D Softmax 与交叉熵",
+        "points": 5,
+        "source": "",
+        "text": "三类 logits 为 (ln 2,0,0)，正确类别为 2（one-hot 标签）。pⱼ=exp(aⱼ)/Σexp(aₖ)，单样本 L=−ln pᵧ。给定 ∂L/∂aⱼ=pⱼ−yⱼ，以 η=0.2 直接对 logits 做一步梯度下降。这里没有正则项。",
+        "table": null,
+        "visual": null,
+        "fields": [
+          {
+            "id": "slD.p0",
+            "label": "类别 1 的概率",
+            "points": 0.5,
+            "hint": "先计算指数并归一化。",
+            "kind": "number",
+            "label_html": "类别 1 的概率"
+          },
+          {
+            "id": "slD.p1",
+            "label": "类别 2 的概率",
+            "points": 0.5,
+            "hint": "先计算指数并归一化。",
+            "kind": "number",
+            "label_html": "类别 2 的概率"
+          },
+          {
+            "id": "slD.p2",
+            "label": "类别 3 的概率",
+            "points": 0.5,
+            "hint": "先计算指数并归一化。",
+            "kind": "number",
+            "label_html": "类别 3 的概率"
+          },
+          {
+            "id": "slD.ce",
+            "label": "交叉熵 L",
+            "points": 1.5,
+            "hint": "使用正确类别概率的负自然对数。",
+            "kind": "number",
+            "label_html": "交叉熵 L"
+          },
+          {
+            "id": "slD.a0new",
+            "label": "更新后第 1 个 logit",
+            "points": 1,
+            "hint": "用旧概率计算梯度；a′=a−η(p−y)。",
+            "kind": "number",
+            "label_html": "更新后第 1 个 logit"
+          },
+          {
+            "id": "slD.direction",
+            "label": "本次更新后，正确类别概率如何变化？",
+            "points": 1,
+            "hint": "检查正确类别和其他类别 logits 的相对变化。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "up",
+                "label": "增大"
+              },
+              {
+                "value": "same",
+                "label": "不变"
+              },
+              {
+                "value": "down",
+                "label": "减小"
+              }
+            ],
+            "label_html": "本次更新后，正确类别概率如何变化？"
+          }
+        ],
+        "display_data": {
+          "k": 2,
+          "target": 2,
+          "eta": 0.2
+        },
+        "statement_html": "<div class=\"math-block\"><span class=\"math-caption\">三类 logits</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mo>(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><msub><mi>a</mi><mn>3</mn></msub><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mrow><mi mathvariant=\"normal\">ln</mi><mn>2</mn></mrow><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>)</mo></mrow></mrow></mrow></math></div><p>正确类别为 <strong>2</strong>。令 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>y</mi><mi>j</mi></msub></mrow></math> 为 one-hot 标签分量，<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>p</mi><mtext>正确类别</mtext></msub></mrow></math> 为正确类别的预测概率。</p><div class=\"math-block\"><span class=\"math-caption\">Softmax</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msub><mi>p</mi><mi>j</mi></msub><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">exp</mi><mrow><mo>(</mo><msub><mi>a</mi><mi>j</mi></msub><mo>)</mo></mrow></mrow><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>3</mn></munderover><mrow><mi mathvariant=\"normal\">exp</mi><mrow><mo>(</mo><msub><mi>a</mi><mi>k</mi></msub><mo>)</mo></mrow></mrow></mrow></mfrac></mrow></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">单样本交叉熵</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>L</mi><mo>=</mo><mrow><mo>−</mo><mi mathvariant=\"normal\">ln</mi><msub><mi>p</mi><mtext>正确类别</mtext></msub></mrow></mrow></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">给定梯度</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mo>∂</mo><mi>L</mi></mrow><mrow><mo>∂</mo><msub><mi>a</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mrow><msub><mi>p</mi><mi>j</mi></msub><mo>−</mo><msub><mi>y</mi><mi>j</mi></msub></mrow></mrow><mo>,</mo><mrow><mi>η</mi><mo>=</mo><mn>0.2</mn></mrow></mrow></math></div><p>直接对 logits 做一步梯度下降；这里没有正则项。</p>"
+      },
+      {
+        "id": "rlA",
+        "title": "2A 回报与 Bellman 期望",
+        "points": 6,
+        "source": "",
+        "text": "γ=0.8，学习率 α=0.2。T 为终止状态，V(T)=0。固定策略在 A、B 的两个动作间均匀选择。旧 V(A)=2.0，V(B)=1.0，V(C)=1.0。观测完整轨迹：A —左 / r₁=2→ B —结束 / r₂=3→ T。以下各方法都从给定旧表独立更新，不互相覆盖。Gₜ=Σₖ γᵏ rₜ₊ₖ₊₁。",
+        "table": {
+          "headers": [
+            "状态 / 动作",
+            "下一状态（概率）",
+            "即时奖励"
+          ],
+          "rows": [
+            [
+              "A / 左",
+              "B (1)",
+              2
+            ],
+            [
+              "A / 右",
+              "C (0.5)；T (0.5)",
+              "0；−1"
+            ],
+            [
+              "B / 结束",
+              "T (1)",
+              3
+            ],
+            [
+              "B / 另一动作",
+              "T (1)",
+              1
+            ],
+            [
+              "C / 结束",
+              "T (1)",
+              2
+            ]
+          ]
+        },
+        "visual": {
+          "kind": "mdp",
+          "trajectory": [
+            "A",
+            "B",
+            "T"
+          ],
+          "rewards": [
+            2,
+            3
+          ],
+          "gamma": 0.8
+        },
+        "fields": [
+          {
+            "id": "rlA.G0",
+            "label": "轨迹在 t=0（A）的回报 G₀",
+            "points": 1.5,
+            "hint": "从 r₁ 开始，只有后面的奖励乘一次 γ。",
+            "kind": "number",
+            "label_html": "轨迹在 t=0（A）的回报 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>G</mi><mn>0</mn></msub></mrow></math>"
+          },
+          {
+            "id": "rlA.G1",
+            "label": "轨迹在 t=1（B）的回报 G₁",
+            "points": 1.5,
+            "hint": "这是终止前最后一步，没有额外折扣。",
+            "kind": "number",
+            "label_html": "轨迹在 t=1（B）的回报 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>G</mi><mn>1</mn></msub></mrow></math>"
+          },
+          {
+            "id": "rlA.bellman",
+            "label": "用固定策略及旧 V 表对 A 做一次 Bellman 期望备份",
+            "points": 2,
+            "hint": "同时对策略选动作概率和环境转移概率求期望。",
+            "kind": "number",
+            "label_html": "用固定策略及旧 V 表对 A 做一次 Bellman 期望备份"
+          },
+          {
+            "id": "rlA.source",
+            "label": "为什么一次观测回报不必等于这次 Bellman 备份？",
+            "points": 1,
+            "hint": "区分一条采样轨迹与基于旧估计的条件期望。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "sample",
+                "label": "一个来自完整采样回报，另一个对动作/转移求期望并使用旧 V"
+              },
+              {
+                "value": "always",
+                "label": "两者理论上必然相等，只能是算错了"
+              },
+              {
+                "value": "gamma",
+                "label": "Bellman 备份不使用折扣因子"
+              }
+            ],
+            "label_html": "为什么一次观测回报不必等于这次 Bellman 备份？"
+          }
+        ],
+        "display_data": {
+          "gamma": 0.8,
+          "alpha": 0.2,
+          "ra": 2,
+          "rb": 3,
+          "va": 2,
+          "vb": 1,
+          "vc": 1,
+          "count": 3,
+          "q0": 0,
+          "qfinish": 1,
+          "qother": 4
+        },
+        "statement_html": "<p>T 为终止状态，终止后的奖励与价值均为 0。固定策略在 A、B 各自的两个动作间均匀选择。</p><div class=\"math-block\"><span class=\"math-caption\">折扣与学习率</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>γ</mi><mo>=</mo><mn>0.8</mn></mrow><mo>,</mo><mrow><mi>α</mi><mo>=</mo><mn>0.2</mn></mrow></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">给定旧值</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>A</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>2.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>1.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>C</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>1.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>T</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow></mrow></math></div><div class=\"sample-path\" aria-label=\"观测轨迹\"><span class=\"path-state\">A</span><span class=\"path-edge\"><span>左 · r₁ = 2</span><span aria-hidden=\"true\">⟶</span></span><span class=\"path-state\">B</span><span class=\"path-edge\"><span>结束 · r₂ = 3</span><span aria-hidden=\"true\">⟶</span></span><span class=\"path-state terminal\">T</span></div><div class=\"math-block\"><span class=\"math-caption\">回报定义</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msub><mi>G</mi><mi>t</mi></msub><mo>=</mo><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mo>∞</mo></munderover><msup><mi>γ</mi><mi>k</mi></msup><msub><mi>r</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></mrow></mrow></math></div><p>下面各小题均从给定旧值独立计算，不把其他小题的更新结果代入。</p>"
+      },
+      {
+        "id": "rlB",
+        "title": "2B 在同一轨迹上比较 MC 与 TD",
+        "points": 8,
+        "source": "",
+        "text": "γ=0.8，学习率 α=0.2。T 为终止状态，V(T)=0。固定策略在 A、B 的两个动作间均匀选择。旧 V(A)=2.0，V(B)=1.0，V(C)=1.0。观测完整轨迹：A —左 / r₁=2→ B —结束 / r₂=3→ T。以下各方法都从给定旧表独立更新，不互相覆盖。Gₜ=Σₖ γᵏ rₜ₊ₖ₊₁。 first-visit MC 以前已对 A 记录 3 个回报，平均值为 2.0；把本轨迹加入后重新求平均。TD(0) 只使用本轨迹第一条转移。",
+        "table": null,
+        "visual": null,
+        "fields": [
+          {
+            "id": "rlB.mc_bias",
+            "label": "固定策略下完整回合的 MC 回报样本，通常具有哪种特点？",
+            "points": 1,
+            "hint": "这里比较目标对真实策略价值的偏差，不是声称有限次样本平均必然等于真实价值。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "unbiased",
+                "label": "完整回报是策略价值的无偏样本，但通常方差较大"
+              },
+              {
+                "value": "bootstrap",
+                "label": "MC 必须用旧 V(B) 构造目标，因此有自举偏差"
+              },
+              {
+                "value": "exact",
+                "label": "只要回合结束，一条回报就精确等于策略价值"
+              }
+            ],
+            "label_html": "固定策略下完整回合的 MC 回报样本，通常具有哪种特点？"
+          },
+          {
+            "id": "rlB.mc_new",
+            "label": "加入本轨迹后的 MC 平均估计",
+            "points": 2,
+            "hint": "旧总回报为旧均值乘旧样本数；新样本数增加 1。",
+            "kind": "number",
+            "label_html": "加入本轨迹后的 MC 平均估计"
+          },
+          {
+            "id": "rlB.td_target",
+            "label": "A 的 TD(0) 目标",
+            "points": 2,
+            "hint": "只用 r₁+γV(B)，V(B) 必须取给定旧值。",
+            "kind": "number",
+            "label_html": "A 的 TD(0) 目标"
+          },
+          {
+            "id": "rlB.td_new",
+            "label": "A 的 TD(0) 更新后估计",
+            "points": 2,
+            "hint": "V′=V+α(目标−V)。",
+            "kind": "number",
+            "label_html": "A 的 TD(0) 更新后估计"
+          },
+          {
+            "id": "rlB.td_tradeoff",
+            "label": "与完整回报 MC 相比，一步 TD 的典型权衡是？",
+            "points": 1,
+            "hint": "TD 可在一步转移后更新；旧价值估计可能有误差，目标只采样一步。这里说典型权衡，不是所有 MDP 的严格方差排序。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "perfect",
+                "label": "目标始终无偏、零方差并精确等于真实价值"
+              },
+              {
+                "value": "bootstrap",
+                "label": "可在线更新；自举可能引入偏差，典型情况下方差较低"
+              },
+              {
+                "value": "wait",
+                "label": "必须等回合结束，且从不使用已有价值估计"
+              }
+            ],
+            "label_html": "与完整回报 MC 相比，一步 TD 的典型权衡是？"
+          }
+        ],
+        "display_data": {
+          "gamma": 0.8,
+          "alpha": 0.2,
+          "ra": 2,
+          "rb": 3,
+          "va": 2,
+          "vb": 1,
+          "vc": 1,
+          "count": 3,
+          "q0": 0,
+          "qfinish": 1,
+          "qother": 4
+        },
+        "statement_html": "<p>沿用 <a href=\"#rlA\" class=\"anchor\">2A 的 MDP 与观测轨迹</a>。本小题仍从给定旧值独立计算。</p><div class=\"math-block\"><span class=\"math-caption\">折扣与学习率</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>γ</mi><mo>=</mo><mn>0.8</mn></mrow><mo>,</mo><mrow><mi>α</mi><mo>=</mo><mn>0.2</mn></mrow></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">给定旧值</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>A</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>2.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>1.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>C</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>1.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>T</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow></mrow></math></div><div class=\"sample-path\" aria-label=\"观测轨迹\"><span class=\"path-state\">A</span><span class=\"path-edge\"><span>左 · r₁ = 2</span><span aria-hidden=\"true\">⟶</span></span><span class=\"path-state\">B</span><span class=\"path-edge\"><span>结束 · r₂ = 3</span><span aria-hidden=\"true\">⟶</span></span><span class=\"path-state terminal\">T</span></div><p>first-visit MC 以前已对 A 记录 3 个回报，平均值为 2.0；加入本轨迹后重新求平均。TD(0) 只使用本轨迹的第一条转移。</p>"
+      },
+      {
+        "id": "rlC",
+        "title": "2C Q-learning 的目标与更新",
+        "points": 6,
+        "source": "",
+        "text": "γ=0.8，学习率 α=0.2。T 为终止状态，V(T)=0。固定策略在 A、B 的两个动作间均匀选择。旧 V(A)=2.0，V(B)=1.0，V(C)=1.0。观测完整轨迹：A —左 / r₁=2→ B —结束 / r₂=3→ T。以下各方法都从给定旧表独立更新，不互相覆盖。Gₜ=Σₖ γᵏ rₜ₊ₖ₊₁。 另给旧 Q(A,左)=0.0，Q(B,结束)=1.0，Q(B,另一动作)=4.0。实际轨迹下一步选择了“结束”，但本问采用 Q-learning。",
+        "table": null,
+        "visual": null,
+        "fields": [
+          {
+            "id": "rlC.target",
+            "label": "Q(A,左) 的更新目标",
+            "points": 2,
+            "hint": "Q-learning 目标取下一状态动作价值的最大值。",
+            "kind": "number",
+            "label_html": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi mathvariant=\"normal\">Q</mi><mrow><mo>(</mo><mi>A</mi><mo>,</mo><mtext>左</mtext><mo>)</mo></mrow></mrow></mrow></math> 的更新目标"
+          },
+          {
+            "id": "rlC.new",
+            "label": "更新后的 Q(A,左)",
+            "points": 2,
+            "hint": "从旧 Q(A,左) 出发，只更新一次。",
+            "kind": "number",
+            "label_html": "更新后的 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi mathvariant=\"normal\">Q</mi><mrow><mo>(</mo><mi>A</mi><mo>,</mo><mtext>左</mtext><mo>)</mo></mrow></mrow></mrow></math>"
+          },
+          {
+            "id": "rlC.why",
+            "label": "实际下一动作不是贪心动作时，目标如何处理？",
+            "points": 1,
+            "hint": "Q-learning 的目标策略与采样动作可以不同。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "mean",
+                "label": "改为对 B 的两个 Q 取平均"
+              },
+              {
+                "value": "actual",
+                "label": "改为取实际动作“结束”的 Q"
+              },
+              {
+                "value": "max",
+                "label": "仍对 B 的所有动作取最大 Q"
+              }
+            ],
+            "label_html": "实际下一动作不是贪心动作时，目标如何处理？"
+          },
+          {
+            "id": "rlC.terminal",
+            "label": "若更新最后一步 Q(B,结束)，其目标是多少？",
+            "points": 1,
+            "hint": "T 为终止状态，不再加入 γ·max Q(T,·)。",
+            "kind": "number",
+            "label_html": "若更新最后一步 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi mathvariant=\"normal\">Q</mi><mrow><mo>(</mo><mi>B</mi><mo>,</mo><mtext>结束</mtext><mo>)</mo></mrow></mrow></mrow></math>，其目标是多少？"
+          }
+        ],
+        "display_data": {
+          "gamma": 0.8,
+          "alpha": 0.2,
+          "ra": 2,
+          "rb": 3,
+          "va": 2,
+          "vb": 1,
+          "vc": 1,
+          "count": 3,
+          "q0": 0,
+          "qfinish": 1,
+          "qother": 4
+        },
+        "statement_html": "<p>沿用 <a href=\"#rlA\" class=\"anchor\">2A 的 MDP 与观测轨迹</a>。本小题仍从给定旧值独立计算。</p><div class=\"math-block\"><span class=\"math-caption\">折扣与学习率</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>γ</mi><mo>=</mo><mn>0.8</mn></mrow><mo>,</mo><mrow><mi>α</mi><mo>=</mo><mn>0.2</mn></mrow></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">给定旧值</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>A</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>2.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>1.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>C</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>1.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>T</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow></mrow></math></div><div class=\"sample-path\" aria-label=\"观测轨迹\"><span class=\"path-state\">A</span><span class=\"path-edge\"><span>左 · r₁ = 2</span><span aria-hidden=\"true\">⟶</span></span><span class=\"path-state\">B</span><span class=\"path-edge\"><span>结束 · r₂ = 3</span><span aria-hidden=\"true\">⟶</span></span><span class=\"path-state terminal\">T</span></div><div class=\"math-block\"><span class=\"math-caption\">给定旧 Q 表</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mi mathvariant=\"normal\">Q</mi><mrow><mo>(</mo><mi>A</mi><mo>,</mo><mtext>左</mtext><mo>)</mo></mrow></mrow><mo>=</mo><mn>0.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">Q</mi><mrow><mo>(</mo><mi>B</mi><mo>,</mo><mtext>结束</mtext><mo>)</mo></mrow></mrow><mo>=</mo><mn>1.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">Q</mi><mrow><mo>(</mo><mi>B</mi><mo>,</mo><mtext>另一动作</mtext><mo>)</mo></mrow></mrow><mo>=</mo><mn>4.0</mn></mrow></mrow></math></div><p>实际轨迹下一步选择了“结束”，但本问采用 Q-learning。</p>"
+      },
+      {
+        "id": "rlD",
+        "title": "2D DQN 机制与策略梯度",
+        "points": 5,
+        "source": "",
+        "text": "γ=0.8，学习率 α=0.2。T 为终止状态，V(T)=0。固定策略在 A、B 的两个动作间均匀选择。旧 V(A)=2.0，V(B)=1.0，V(C)=1.0。观测完整轨迹：A —左 / r₁=2→ B —结束 / r₂=3→ T。以下各方法都从给定旧表独立更新，不互相覆盖。Gₜ=Σₖ γᵏ rₜ₊ₖ₊₁。 本小问另使用 B 上的参数化策略：π(结束|B;θ)=exp(θ)/(exp(θ)+1)，π(另一动作|B;θ)=1/(exp(θ)+1)。初始 θ=0。在 t=1 采样到“结束”，给定旧参数处 ∂logπ/∂θ=0.5。策略梯度更新：θ′=θ+α·γᵗ·Gₜ·∂logπ/∂θ。只做这一时刻的更新。",
+        "table": null,
+        "visual": null,
+        "fields": [
+          {
+            "id": "rlD.replay",
+            "label": "DQN 随机抽取经验回放小批次，主要缓解什么问题？",
+            "points": 1,
+            "hint": "相邻交互样本可能高度相关；回放随机抽样可减弱相关性，也可复用经验，但不保证完全独立同分布。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "correlation",
+                "label": "连续样本的相关性，并提高历史经验复用率"
+              },
+              {
+                "value": "model",
+                "label": "必须预先知道环境转移概率"
+              },
+              {
+                "value": "moving",
+                "label": "保证目标网络永远不再需要更新"
+              }
+            ],
+            "label_html": "DQN 随机抽取经验回放小批次，主要缓解什么问题？"
+          },
+          {
+            "id": "rlD.theta",
+            "label": "更新后的 θ′",
+            "points": 2,
+            "hint": "注意梯度上升的加号，以及 γᵗ 中 t=1。",
+            "kind": "number",
+            "label_html": "更新后的 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>θ</mi><mo>′</mo></msup></mrow></math>"
+          },
+          {
+            "id": "rlD.target_network",
+            "label": "DQN 使用一段时间内固定的目标网络，主要目的是什么？",
+            "points": 1,
+            "hint": "区分用于优化的在线网络与计算目标的旧网络；目标网络定期同步，不是永久固定。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "independent",
+                "label": "直接消除所有样本间的相关性"
+              },
+              {
+                "value": "never",
+                "label": "永久固定目标，保证训练收敛到最优策略"
+              },
+              {
+                "value": "stable",
+                "label": "减缓目标随在线网络每次更新而变化，使训练更稳定"
+              }
+            ],
+            "label_html": "DQN 使用一段时间内固定的目标网络，主要目的是什么？"
+          },
+          {
+            "id": "rlD.direction",
+            "label": "采样动作“结束”的概率如何变化？",
+            "points": 1,
+            "hint": "本题回报为正，检查参数更新方向。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "same",
+                "label": "不变"
+              },
+              {
+                "value": "up",
+                "label": "增大"
+              },
+              {
+                "value": "down",
+                "label": "减小"
+              }
+            ],
+            "label_html": "采样动作“结束”的概率如何变化？"
+          }
+        ],
+        "display_data": {
+          "gamma": 0.8,
+          "alpha": 0.2,
+          "ra": 2,
+          "rb": 3,
+          "va": 2,
+          "vb": 1,
+          "vc": 1,
+          "count": 3,
+          "q0": 0,
+          "qfinish": 1,
+          "qother": 4
+        },
+        "statement_html": "<p>沿用 <a href=\"#rlA\" class=\"anchor\">2A 的 MDP 与观测轨迹</a>。本小题仍从给定旧值独立计算。</p><div class=\"math-block\"><span class=\"math-caption\">折扣与学习率</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>γ</mi><mo>=</mo><mn>0.8</mn></mrow><mo>,</mo><mrow><mi>α</mi><mo>=</mo><mn>0.2</mn></mrow></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">给定旧值</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>A</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>2.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>1.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>C</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>1.0</mn></mrow><mo>,</mo><mrow><mrow><mi mathvariant=\"normal\">V</mi><mrow><mo>(</mo><mi>T</mi><mo>)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow></mrow></math></div><div class=\"sample-path\" aria-label=\"观测轨迹\"><span class=\"path-state\">A</span><span class=\"path-edge\"><span>左 · r₁ = 2</span><span aria-hidden=\"true\">⟶</span></span><span class=\"path-state\">B</span><span class=\"path-edge\"><span>结束 · r₂ = 3</span><span aria-hidden=\"true\">⟶</span></span><span class=\"path-state terminal\">T</span></div><p>先辨析 DQN 的经验回放与固定目标网络作用；参数更新部分另使用 B 上的策略：</p><div class=\"math-block\"><span class=\"math-caption\">动作“结束”</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mi>π</mi><mrow><mo>(</mo><mrow><mtext>结束</mtext><mo>|</mo><mi>B</mi><mo>;</mo><mi>θ</mi></mrow><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><mi mathvariant=\"normal\">exp</mi><mrow><mo>(</mo><mi>θ</mi><mo>)</mo></mrow></mrow><mrow><mrow><mi mathvariant=\"normal\">exp</mi><mrow><mo>(</mo><mi>θ</mi><mo>)</mo></mrow></mrow><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">另一动作</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mrow><mi>π</mi><mrow><mo>(</mo><mrow><mtext>另一动作</mtext><mo>|</mo><mi>B</mi><mo>;</mo><mi>θ</mi></mrow><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mrow><mi mathvariant=\"normal\">exp</mi><mrow><mo>(</mo><mi>θ</mi><mo>)</mo></mrow></mrow><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></mrow></math></div><p>初始 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>θ</mi><mo>=</mo><mn>0</mn></mrow></mrow></math>。在 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow></mrow></math> 采样到“结束”，给定旧参数处 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mfrac><mrow><mo>∂</mo><mrow><mi mathvariant=\"normal\">log</mi><mi>π</mi></mrow></mrow><mrow><mo>∂</mo><mi>θ</mi></mrow></mfrac><mo>=</mo><mn>0.5</mn></mrow></mrow></math>。</p><div class=\"math-block\"><span class=\"math-caption\">策略梯度更新</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><msup><mi>θ</mi><mo>′</mo></msup><mo>=</mo><mrow><mi>θ</mi><mo>+</mo><mi>α</mi><mo>·</mo><msup><mi>γ</mi><mi>t</mi></msup><mo>·</mo><msub><mi>G</mi><mi>t</mi></msub><mo>·</mo><mfrac><mrow><mo>∂</mo><mrow><mi mathvariant=\"normal\">log</mi><mi>π</mi></mrow></mrow><mrow><mo>∂</mo><mi>θ</mi></mrow></mfrac></mrow></mrow></mrow></math></div><p>只做这一时刻的更新。</p>"
+      }
+    ],
+    "source_label": "学号 2024011032",
+    "tolerance": "数值可填整数、小数或分数；近似结果四舍五入保留至少 3 位小数，整数和精确有限小数无需补零。绝对容差 0.0005，相对容差 0.0001（边界含极小浮点误差余量）。"
+  },
+  "answers": {
+    "slA.cv_cost": "K",
+    "slA.loocv": "cost",
+    "slA.cvM": "0.14",
+    "slA.cvN": "0.213",
+    "slA.model": "M",
+    "slA.reason": "final",
+    "slB.pred0": "2",
+    "slB.pred1": "5",
+    "slB.loss": "0.25",
+    "slB.gb": "-0.5",
+    "slB.gw": "-1.5",
+    "slB.bnew": "0.55",
+    "slB.wnew": "1.65",
+    "slB.rgw": "-0.75",
+    "slB.rwnew": "1.575",
+    "slB.l1_geometry": "corners",
+    "slB.regularizer": "l1",
+    "slC.phi2": "4",
+    "slC.prediction": "5",
+    "slC.select": "B",
+    "slC.overfit": "C",
+    "slC.evidence": "gap",
+    "slD.p0": "0.5",
+    "slD.p1": "0.25",
+    "slD.p2": "0.25",
+    "slD.ce": "1.386",
+    "slD.a0new": "0.593",
+    "slD.direction": "up",
+    "rlA.G0": "4.4",
+    "rlA.G1": "3",
+    "rlA.bellman": "1.35",
+    "rlA.source": "sample",
+    "rlB.mc_bias": "unbiased",
+    "rlB.mc_new": "2.6",
+    "rlB.td_target": "2.8",
+    "rlB.td_new": "2.16",
+    "rlB.td_tradeoff": "bootstrap",
+    "rlC.target": "5.2",
+    "rlC.new": "1.04",
+    "rlC.why": "max",
+    "rlC.terminal": "3",
+    "rlD.theta": "0.24",
+    "rlD.replay": "correlation",
+    "rlD.target_network": "stable",
+    "rlD.direction": "up"
+  },
+  "result": {
+    "identity": {
+      "mode": "student",
+      "student_id": "2024011032",
+      "version": "2026-fall-hw2-v3"
+    },
+    "question_id": "0a9f9b27b946a480",
+    "fields": {
+      "slA.cv_cost": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slA.loocv": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slA.cvM": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 0.5
+      },
+      "slA.cvN": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 0.5
+      },
+      "slA.model": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slA.reason": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slB.pred0": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 0.5
+      },
+      "slB.pred1": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 0.5
+      },
+      "slB.loss": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slB.gb": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slB.gw": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slB.bnew": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slB.wnew": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slB.rgw": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slB.rwnew": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slB.l1_geometry": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slB.regularizer": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slC.phi2": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slC.prediction": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slC.select": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slC.overfit": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slC.evidence": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slD.p0": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 0.5
+      },
+      "slD.p1": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 0.5
+      },
+      "slD.p2": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 0.5
+      },
+      "slD.ce": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1.5
+      },
+      "slD.a0new": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "slD.direction": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "rlA.G0": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1.5
+      },
+      "rlA.G1": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1.5
+      },
+      "rlA.bellman": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "rlA.source": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "rlB.mc_bias": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "rlB.mc_new": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "rlB.td_target": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "rlB.td_new": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "rlB.td_tradeoff": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "rlC.target": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "rlC.new": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "rlC.why": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "rlC.terminal": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "rlD.replay": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "rlD.theta": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "rlD.target_network": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "rlD.direction": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      }
+    },
+    "sections": {
+      "slA": {
+        "passed": true,
+        "earned": 5,
+        "total": 5
+      },
+      "slB": {
+        "passed": true,
+        "earned": 10,
+        "total": 10
+      },
+      "slC": {
+        "passed": true,
+        "earned": 5,
+        "total": 5
+      },
+      "slD": {
+        "passed": true,
+        "earned": 5,
+        "total": 5
+      },
+      "rlA": {
+        "passed": true,
+        "earned": 6,
+        "total": 6
+      },
+      "rlB": {
+        "passed": true,
+        "earned": 8,
+        "total": 8
+      },
+      "rlC": {
+        "passed": true,
+        "earned": 6,
+        "total": 6
+      },
+      "rlD": {
+        "passed": true,
+        "earned": 5,
+        "total": 5
+      }
+    },
+    "topics": {
+      "sl": {
+        "passed": true,
+        "earned": 25,
+        "complete_check": true,
+        "total": 25
+      },
+      "rl": {
+        "passed": true,
+        "earned": 25,
+        "complete_check": true,
+        "total": 25
+      }
+    },
+    "all_correct": true
+  }
+}

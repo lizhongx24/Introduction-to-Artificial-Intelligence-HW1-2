@@ -1,0 +1,19 @@
+{
+  "version": "2026-fall-hw2-v1.4.5",
+  "n": 7,
+  "obs_mode": "extra_feature",
+  "seed": 0,
+  "n_search": 240,
+  "C": 1.0,
+  "temperature": 1.0,
+  "iterations": 50,
+  "self_play_games": 20,
+  "update_games": 20,
+  "eval_pairs": 10,
+  "epochs": 10,
+  "batch_size": 128,
+  "lr": 0.0001,
+  "weight_decay": 0.001,
+  "max_queue_length": 160000,
+  "update_threshold": 0.5
+}
